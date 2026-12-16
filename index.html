@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f0" />
+    <title>Motohaus — Dealer dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="login-screen" class="login-screen">
+      <section class="login-visual">
+        <div class="visual-shade"></div>
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <svg class="hero-motorcycle" viewBox="0 0 760 390" fill="none" aria-hidden="true">
+          <circle cx="185" cy="275" r="79" />
+          <circle cx="585" cy="275" r="79" />
+          <circle cx="185" cy="275" r="55" />
+          <circle cx="585" cy="275" r="55" />
+          <path d="M185 275h126l82-124 82 124h110l-71-147h-76l-45 44-47-51h-68l-93 99" />
+          <path d="m311 275 54-84 68 84m38-124 45-23 23 23m-235-23h62l38 43m239-43 26-35h47m-66 35 33 53" />
+          <path d="m401 151 36-36h81m-206 79 38 81m155-96 31-9m-64 105 35 0" />
+        </svg>
+        <a class="brand brand-light" href="#" aria-label="Motohaus home"><span class="brand-mark brand-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="33" r="7"/><circle cx="35" cy="33" r="7"/><path d="M13 33h11l7-13 8 13h-4m-22 0 7-11h7l5 11m-2-13h6l4 4"/></svg></span><span>MOTOHAUS</span></a>
+        <div class="visual-copy">
+          <span class="eyebrow light-eyebrow">THE ROAD AHEAD</span>
+          <h1>Built for the<br />love of the ride.</h1>
+          <p>One calm place to run your whole dealership.</p>
+        </div>
+        <span class="visual-caption">Curated machines. Unforgettable miles.</span>
+      </section>
+      <section class="login-panel">
+        <div class="login-top"><span>DEALER PORTAL</span><span class="status-dot"></span></div>
+        <div class="login-form-wrap">
+          <span class="eyebrow">WELCOME BACK</span>
+          <h2>Sign in to your<br />workspace.</h2>
+          <p class="login-intro">Your showroom, sales, and service desk — all in sync.</p>
+          <form id="login-form">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="username" value="demo@motohaus.com" required />
+            <label for="password">Password</label>
+            <div class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" value="ride2026" required /><button type="button" class="password-toggle" aria-label="Show password">Show</button></div>
+            <div class="form-options"><label class="remember"><input type="checkbox" checked /> <span>Remember me</span></label><a href="#" id="forgot-link">Forgot password?</a></div>
+            <button type="submit" class="button button-dark login-button">Sign in <span>↗</span></button>
+            <p id="login-error" class="form-error" aria-live="polite"></p>
+          </form>
+          <div class="demo-hint"><span class="hint-icon">i</span><span><strong>Demo access</strong><br />Use demo@motohaus.com · ride2026</span></div>
+        </div>
+        <div class="login-footer"><span>© 2026 Motohaus</span><span>Made for the long way home.</span></div>
+      </section>
+    </main>
+
+    <main id="app-screen" class="app-shell hidden">
+      <aside class="sidebar">
+        <a class="brand brand-dark" href="#" aria-label="Motohaus"><span class="brand-mark brand-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="33" r="7"/><circle cx="35" cy="33" r="7"/><path d="M13 33h11l7-13 8 13h-4m-22 0 7-11h7l5 11m-2-13h6l4 4"/></svg></span><span>MOTOHAUS</span></a>
+        <div class="dealer-switch"><span class="dealer-avatar">N</span><span><strong>Northside Moto</strong><small>Dealer workspace</small></span><span class="switch-chevron">⌄</span></div>
+        <span class="nav-label">WORKSPACE</span>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span>Overview</button>
+          <button class="nav-item" data-page="inventory"><span class="nav-icon">◈</span>Inventory <span class="nav-count" id="inventory-count">0</span></button>
+          <button class="nav-item" data-page="sales"><span class="nav-icon">↗</span>Sales</button>
+          <button class="nav-item" data-page="customers"><span class="nav-icon">♧</span>Customers</button>
+          <button class="nav-item" data-page="service"><span class="nav-icon">⚙</span>Service</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-card"><span class="help-spark">✳</span><strong>Need a hand?</strong><p>Our dealer team is one message away.</p><button id="support-button">Contact support <span>↗</span></button></div>
+          <button class="nav-item settings-item" id="settings-button"><span class="nav-icon">⚙</span>Settings</button>
+          <div class="user-profile"><div class="profile-avatar">JD</div><span><strong>Jordan Davis</strong><small>Store manager</small></span><button class="profile-menu" id="signout-button" aria-label="Sign out">↗</button></div>
+        </div>
+      </aside>
+      <section class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Northside Moto</span><span class="breadcrumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions"><div class="today-date" id="today-date"></div><button class="icon-button notification-button" aria-label="Notifications">♧<span class="notification-dot"></span></button><button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation">☰</button></div>
+        </header>
+        <div id="page-content" class="page-content"></div>
+      </section>
+    </main>
+
+    <dialog id="bike-dialog" class="bike-dialog">
+      <form id="bike-form" method="dialog">
+        <div class="dialog-heading"><div><span class="eyebrow">STOCK MANAGEMENT</span><h2>Add a motorcycle</h2></div><button class="dialog-close" type="button" aria-label="Close">×</button></div>
+        <p class="dialog-description">Add a machine to your live showroom inventory.</p>
+        <div class="dialog-grid">
+          <div class="field"><label for="bike-make">Make</label><input id="bike-make" name="make" placeholder="e.g. Triumph" required /></div>
+          <div class="field"><label for="bike-model">Model</label><input id="bike-model" name="model" placeholder="e.g. Bonneville T120" required /></div>
+          <div class="field"><label for="bike-year">Year</label><input id="bike-year" name="year" type="number" min="1950" max="2035" value="2025" required /></div>
+          <div class="field"><label for="bike-price">Price ($)</label><input id="bike-price" name="price" type="number" min="0" placeholder="12999" required /></div>
+          <div class="field"><label for="bike-condition">Condition</label><select id="bike-condition" name="condition"><option>New</option><option>Used</option><option>Certified pre-owned</option></select></div>
+          <div class="field"><label for="bike-category">Category</label><select id="bike-category" name="category"><option>Roadster</option><option>Adventure</option><option>Sport</option><option>Cruiser</option><option>Touring</option></select></div>
+        </div>
+        <div class="dialog-actions"><button type="button" class="button button-light dialog-cancel">Cancel</button><button class="button button-dark" type="submit">Add to inventory <span>↗</span></button></div>
+      </form>
+    </dialog>
+    <dialog id="customer-dialog" class="bike-dialog">
+      <form id="customer-form">
+        <div class="dialog-heading"><div><span class="eyebrow">CUSTOMER RELATIONSHIPS</span><h2>Add a customer</h2></div><button class="dialog-close" type="button" aria-label="Close">×</button></div>
+        <p class="dialog-description">Save a new rider to your customer list.</p>
+        <div class="dialog-grid">
+          <div class="field"><label for="customer-name">Full name</label><input id="customer-name" name="name" placeholder="e.g. Alex Morgan" required /></div>
+          <div class="field"><label for="customer-email">Email address</label><input id="customer-email" name="email" type="email" placeholder="alex@example.com" required /></div>
+        </div>
+        <div class="dialog-actions"><button type="button" class="button button-light dialog-cancel">Cancel</button><button class="button button-dark" type="submit">Save customer <span>↗</span></button></div>
+      </form>
+    </dialog>
+    <dialog id="service-dialog" class="bike-dialog">
+      <form id="service-form">
+        <div class="dialog-heading"><div><span class="eyebrow">WORKSHOP SCHEDULING</span><h2>Book a service</h2></div><button class="dialog-close" type="button" aria-label="Close">×</button></div>
+        <p class="dialog-description">Schedule a workshop visit for one of your riders.</p>
+        <div class="dialog-grid">
+          <div class="field"><label for="service-customer">Customer</label><input id="service-customer" name="customer" placeholder="Customer name" required /></div>
+          <div class="field"><label for="service-bike">Motorcycle</label><input id="service-bike" name="bike" placeholder="Make and model" required /></div>
+          <div class="field"><label for="service-type">Service</label><select id="service-type" name="type"><option>Annual service</option><option>First service · 1,000 mi</option><option>Brake inspection</option><option>Winter tune-up</option><option>Tire replacement</option></select></div>
+          <div class="field"><label for="service-date">Date</label><input id="service-date" name="date" type="date" required /></div>
+          <div class="field"><label for="service-time">Time</label><input id="service-time" name="time" type="time" value="09:00" required /></div>
+        </div>
+        <div class="dialog-actions"><button type="button" class="button button-light dialog-cancel">Cancel</button><button class="button button-dark" type="submit">Book appointment <span>↗</span></button></div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
